@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘 뭐 하지</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,sans-serif;color:#6b6062}
+body{display:flex;flex-direction:column;align-items:center;padding:8px;box-sizing:border-box;gap:10px}
+.lab{font:15px Georgia,serif;background:linear-gradient(transparent 55%,#dfe6f7 55%);padding:0 22px}
+.card{width:100%;max-width:240px;background:#f3f5fc;border:2px solid #d9e1f4;border-radius:24px;box-shadow:0 6px 0 #d9e1f4;padding:12px;box-sizing:border-box;text-align:center}
+.win{background:#fff;border:2px solid #d9e1f4;border-radius:14px;height:70px;display:grid;place-items:center;overflow:hidden}
+.cat{font:24px 'DotGothic16',monospace;color:#5e5658}
+.idea{font-size:12px;color:#8c93ab;min-height:32px;margin:8px 4px 6px;line-height:1.35}
+button{border:0;background:#aebcea;color:#fff;border-radius:12px;padding:7px 18px;font-size:13px;cursor:pointer;box-shadow:0 3px 0 #93a3d8}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #93a3d8}
+.spin .cat{animation:j .08s linear infinite}
+@keyframes j{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<span class="lab">오늘 뭐 하지?</span>
+<div class="card">
+<div class="win" id="w"><span class="cat" id="c">?</span></div>
+<div class="idea" id="i">고민될 땐 뽑기!</div>
+<button id="b">뽑기</button>
+</div>
+<script>
+{
+const D={'영어 🇬🇧':['영어 표현 3개 외우기','쉐도잉 15분','영어로 일기 3줄','TED 한 편 자막 없이'],'피아노 🎹':['한 곡 처음부터 끝까지','어려운 마디 10번만','스케일 연습 10분','오늘 연주 녹음하기'],'베이킹 🥐':['새 레시피 하나 찾기','스콘 굽기','쿠키 반죽 만들어 두기','구운 것 사진 찍기'],'독서 📚':['한 챕터 읽기','밑줄 친 문장 옮겨 적기','다음 책 고르기','30분 읽기'],'CS 💻':['논문 초록 하나 읽기','알고리즘 한 문제','강의 하나 듣기','개념 하나 정리하기']};
+const K=Object.keys(D),$=id=>document.getElementById(id);
+let busy=false;
+$('b').addEventListener('click',()=>{if(busy)return;busy=true;$('w').classList.add('spin');$('i').textContent='두근두근…';let n=0;
+const it=setInterval(()=>{$('c').textContent=K[n%K.length];n++;if(n>14+Math.floor(Math.random()*6)){clearInterval(it);$('w').classList.remove('spin');const k=K[Math.floor(Math.random()*K.length)];$('c').textContent=k;const a=D[k];$('i').textContent=a[Math.floor(Math.random()*a.length)];$('b').textContent='다시 뽑기';busy=false}},90)});
+}
+</script></body></html>

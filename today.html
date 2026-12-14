@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>today is</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,sans-serif;color:#6b6062}
+body{display:flex;flex-direction:column;align-items:center;padding:8px;box-sizing:border-box;gap:10px}
+.lab{font:15px Georgia,serif;background:linear-gradient(transparent 55%,#f8d7df 55%);padding:0 22px}
+.card{width:100%;max-width:240px;background:#fff6f8;border:2px solid #f2d2da;border-radius:24px;box-shadow:0 6px 0 #f2d2da;padding:12px;box-sizing:border-box;cursor:pointer;transition:transform .15s}
+.card:active{transform:translateY(3px);box-shadow:0 3px 0 #f2d2da}
+.top{display:flex;justify-content:space-between;font-size:12px;color:#d98aa0}
+.scr{margin-top:8px;background:#f4eef0;border:2px solid #e9dfe3;border-radius:14px;padding:16px 8px 12px;text-align:center;background-image:linear-gradient(#ebe2e6 1px,transparent 1px),linear-gradient(90deg,#ebe2e6 1px,transparent 1px);background-size:8px 8px}
+.t{font:40px/1 'DotGothic16',monospace;letter-spacing:2px;color:#5e5658}
+.ap{font:12px 'DotGothic16',monospace;color:#d98aa0;margin-left:4px}
+.msg{font-size:12px;text-align:center;margin-top:8px;min-height:16px;color:#9b8f92}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<span class="lab">today is</span>
+<div class="card" id="c" title="눌러 보세요">
+<div class="top"><span id="d">♥</span><span id="s">:00</span></div>
+<div class="scr"><span class="t" id="t">--:--</span><span class="ap" id="ap"></span></div>
+<div class="msg" id="m">오늘도 한 칸 채워 볼까?</div>
+</div>
+<script>
+{
+const W='SUN MON TUE WED THU FRI SAT'.split(' ');
+const M=['오늘도 한 칸 채워 볼까?','피아노 10분만 쳐 볼까','책 한 챕터 어때?','오븐 예열할 시간!','영어 표현 하나 외우기','논문 초록 하나 읽기','물 한 잔 마시고 시작','잘하고 있어 ♥'];
+let i=0;
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const n=new Date();let h=n.getHours();const ap=h<12?'AM':'PM';h=h%12||12;
+document.getElementById('t').textContent=pad(h)+' '+pad(n.getMinutes());
+document.getElementById('ap').textContent=ap;
+document.getElementById('s').textContent=':'+pad(n.getSeconds());
+document.getElementById('d').textContent='♥ '+(n.getMonth()+1)+'.'+n.getDate()+' '+W[n.getDay()];}
+tick();setInterval(tick,1000);
+document.getElementById('c').addEventListener('click',()=>{i=(i+1)%M.length;document.getElementById('m').textContent=M[i]});
+}
+</script></body></html>

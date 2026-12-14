@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>focus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,sans-serif;color:#6b6062}
+body{display:flex;flex-direction:column;align-items:center;padding:8px;box-sizing:border-box;gap:10px}
+.lab{font:15px Georgia,serif;background:linear-gradient(transparent 55%,#f8d7df 55%);padding:0 22px}
+.card{width:100%;max-width:240px;background:#fff6f8;border:2px solid #f2d2da;border-radius:24px;box-shadow:0 6px 0 #f2d2da;padding:12px;box-sizing:border-box;text-align:center}
+.tabs{display:flex;gap:4px;justify-content:center}
+.tabs button{border:0;background:#f6e6ea;color:#a98b93;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+.tabs button.on{background:#e993aa;color:#fff}
+.ring{position:relative;width:110px;height:110px;margin:8px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:26px 'DotGothic16',monospace;color:#5e5658}
+.row{display:flex;gap:6px;justify-content:center}
+.row button{border:2px solid #f2d2da;background:#fff;border-radius:12px;padding:5px 14px;font-size:13px;color:#6b6062;cursor:pointer;box-shadow:0 3px 0 #f2d2da}
+.row button:active{transform:translateY(2px);box-shadow:0 1px 0 #f2d2da}
+.done{font-size:12px;color:#c27b8f;margin-top:6px}
+</style></head><body>
+<span class="lab">focus</span>
+<div class="card">
+<div class="tabs"><button class="on" data-m="25">집중 25</button><button data-m="50">집중 50</button><button data-m="5">휴식 5</button></div>
+<div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="46" fill="none" stroke="#f6e6ea" stroke-width="10"/><circle id="arc" cx="55" cy="55" r="46" fill="none" stroke="#e993aa" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg><span id="t">25:00</span></div>
+<div class="row"><button id="go">시작</button><button id="rs">처음부터</button></div>
+<div class="done" id="dn">오늘 완료한 집중 0번</div>
+</div>
+<script>
+{
+let total=25*60,left=total,run=false,timer=null,count=0;
+const C=289,$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+try{const s=JSON.parse(localStorage.getItem('focus-count')||'{}');if(s.d===today())count=s.n||0}catch(e){}
+function save(){try{localStorage.setItem('focus-count',JSON.stringify({d:today(),n:count}))}catch(e){}}
+function draw(){$('t').textContent=pad(Math.floor(left/60))+':'+pad(left%60);$('arc').setAttribute('stroke-dashoffset',String(C*(1-left/total)));$('go').textContent=run?'잠깐 멈춤':'시작';$('dn').textContent='오늘 완료한 집중 '+count+'번'+(count?' ♥':'');}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.15,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.2);o.start(a.currentTime+d);o.stop(a.currentTime+d+.22)})}catch(e){}}
+function step(){left--;if(left<=0){left=0;run=false;clearInterval(timer);if(total>=25*60){count++;save()}beep()}draw()}
+$('go').addEventListener('click',()=>{if(left<=0)left=total;run=!run;if(run){timer=setInterval(step,1000)}else clearInterval(timer);draw()});
+$('rs').addEventListener('click',()=>{run=false;clearInterval(timer);left=total;draw()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');run=false;clearInterval(timer);total=+b.dataset.m*60;left=total;draw()}));
+draw();
+}
+</script></body></html>
